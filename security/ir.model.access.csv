@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_overtime_type_user,overtime.type.user,model_overtime_type,overtime_management.group_overtime_user,1,0,0,0
+access_overtime_type_all,overtime.type.all,model_overtime_type,overtime_management.group_overtime_all,1,0,0,0
+access_overtime_type_manager,overtime.type.manager,model_overtime_type,overtime_management.group_overtime_department_manager,1,0,0,0
+access_overtime_type_assistant,overtime.type.assistant,model_overtime_type,overtime_management.group_overtime_department_assistant,1,0,0,0
+access_overtime_type_hr,overtime.type.hr,model_overtime_type,overtime_management.group_overtime_hr_manager,1,0,0,0
+access_overtime_type_admin,overtime.type.admin,model_overtime_type,overtime_management.group_overtime_admin,1,1,1,1
+
+access_overtime_configuration_admin,overtime.configuration.admin,model_overtime_configuration,overtime_management.group_overtime_admin,1,1,1,1
+
+access_overtime_request_user,overtime.request.user,model_overtime_request,overtime_management.group_overtime_user,1,1,1,0
+access_overtime_request_all,overtime.request.all,model_overtime_request,overtime_management.group_overtime_all,1,1,1,0
+access_overtime_request_manager,overtime.request.manager,model_overtime_request,overtime_management.group_overtime_department_manager,1,1,0,0
+access_overtime_request_assistant,overtime.request.assistant,model_overtime_request,overtime_management.group_overtime_department_assistant,1,0,0,0
+access_overtime_request_hr,overtime.request.hr,model_overtime_request,overtime_management.group_overtime_hr_manager,1,1,1,0
+access_overtime_request_admin,overtime.request.admin,model_overtime_request,overtime_management.group_overtime_admin,1,1,1,1

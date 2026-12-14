@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Overtime application category -->
+        <record id="module_category_overtime_management" model="ir.module.category">
+            <field name="name">Overtime Management</field>
+            <field name="sequence">35</field>
+        </record>
+
+        <!-- Odoo 19 privilege -->
+        <record id="privilege_overtime_management" model="res.groups.privilege">
+            <field name="name">Overtime Management</field>
+            <field name="category_id" ref="module_category_overtime_management"/>
+            <field name="sequence">35</field>
+        </record>
+
+        <!-- Overtime User -->
+        <record id="group_overtime_user" model="res.groups">
+            <field name="name">Overtime User</field>
+            <field name="privilege_id" ref="privilege_overtime_management"/>
+        </record>
+
+        <!-- Request Overtime for All -->
+        <record id="group_overtime_all" model="res.groups">
+            <field name="name">Request Overtime for All</field>
+            <field name="privilege_id" ref="privilege_overtime_management"/>
+        </record>
+
+        <!-- Department Manager -->
+        <record id="group_overtime_department_manager" model="res.groups">
+            <field name="name">Overtime Department Manager</field>
+            <field name="privilege_id" ref="privilege_overtime_management"/>
+        </record>
+
+        <!-- Department Assistant -->
+        <record id="group_overtime_department_assistant" model="res.groups">
+            <field name="name">Overtime Department Assistant</field>
+            <field name="privilege_id" ref="privilege_overtime_management"/>
+        </record>
+
+        <!-- HR Manager -->
+        <record id="group_overtime_hr_manager" model="res.groups">
+            <field name="name">Overtime HR Manager</field>
+            <field name="privilege_id" ref="privilege_overtime_management"/>
+        </record>
+
+        <!-- Super Admin -->
+        <record id="group_overtime_admin" model="res.groups">
+            <field name="name">Overtime Super Admin</field>
+            <field name="privilege_id" ref="privilege_overtime_management"/>
+        </record>
+
+    </data>
+</odoo>

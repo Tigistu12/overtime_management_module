@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ROOT APPLICATION -->
+    <menuitem
+        id="menu_overtime_root"
+        name="Overtime"
+        action="action_overtime_request"
+        sequence="35"
+        groups="overtime_management.group_overtime_user,overtime_management.group_overtime_all,overtime_management.group_overtime_department_manager,overtime_management.group_overtime_department_assistant,overtime_management.group_overtime_hr_manager,overtime_management.group_overtime_admin"
+    />
+
+    <!-- OPERATIONS -->
+    <menuitem
+        id="menu_overtime_operations"
+        name="Operations"
+        parent="menu_overtime_root"
+        sequence="10"
+    />
+
+    <!-- OVERTIME REQUESTS -->
+    <menuitem
+        id="menu_overtime_requests"
+        name="Overtime Requests"
+        parent="menu_overtime_operations"
+        action="action_overtime_request"
+        sequence="10"
+    />
+
+    <!-- CONFIGURATION -->
+    <menuitem
+        id="menu_overtime_configuration"
+        name="Configuration"
+        parent="menu_overtime_root"
+        sequence="90"
+        groups="overtime_management.group_overtime_admin"
+    />
+
+    <!-- OVERTIME TYPES -->
+    <menuitem
+        id="menu_overtime_types"
+        name="Overtime Types"
+        parent="menu_overtime_configuration"
+        action="action_overtime_type"
+        sequence="10"
+    />
+
+    <!-- OVERTIME SETTINGS -->
+    <menuitem
+        id="menu_overtime_company_configuration"
+        name="Overtime Settings"
+        parent="menu_overtime_configuration"
+        action="action_overtime_configuration"
+        sequence="20"
+    />
+
+</odoo>

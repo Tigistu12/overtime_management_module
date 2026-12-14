@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Request list -->
+
+    <record id="view_overtime_request_list" model="ir.ui.view">
+        <field name="name">overtime.request.list</field>
+        <field name="model">overtime.request</field>
+        <field name="arch" type="xml">
+            <list string="Overtime Requests"
+                  decoration-success="state == 'hr_approved'"
+                  decoration-danger="state == 'rejected'"
+                  decoration-muted="state == 'cancelled'">
+
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="department_id"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="overtime_type_id"/>
+                <field name="requested_hours"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+
+            </list>
+        </field>
+    </record>
+
+    <!-- Request form -->
+
+    <record id="view_overtime_request_form" model="ir.ui.view">
+        <field name="name">overtime.request.form</field>
+        <field name="model">overtime.request</field>
+        <field name="arch" type="xml">
+            <form string="Overtime Request">
+
+
+                <header>
+                    <!-- Employee submission -->
+                    <button name="action_submit"
+                            string="Submit"
+                            type="object"
+                            class="btn-primary"
+                            groups="overtime_management.group_overtime_user,overtime_management.group_overtime_all"
+                            invisible="state != 'draft'"/>
+
+                    <!-- Department Manager -->
+                    <button name="action_department_approve"
+                            string="Approve"
+                            type="object"
+                            class="btn-primary"
+                            groups="overtime_management.group_overtime_department_manager"
+                            invisible="state != 'submitted'"/>
+
+                    <button name="action_department_reject"
+                            string="Reject"
+                            type="object"
+                            class="btn-secondary"
+                            groups="overtime_management.group_overtime_department_manager"
+                            invisible="state != 'submitted'"/>
+
+                    <!-- HR Manager -->
+                    <button name="action_hr_approve"
+                            string="Final Approve"
+                            type="object"
+                            class="btn-primary"
+                            groups="overtime_management.group_overtime_hr_manager"
+                            invisible="state != 'department_approved'"/>
+
+                    <button name="action_hr_reject"
+                            string="Reject"
+                            type="object"
+                            class="btn-secondary"
+                            groups="overtime_management.group_overtime_hr_manager"
+                            invisible="state != 'department_approved'"/>
+
+                    <!-- Super Admin override -->
+                    <button name="action_admin_override"
+                            string="Admin Override"
+                            type="object"
+                            class="btn-secondary"
+                            groups="overtime_management.group_overtime_admin"
+                            invisible="state in ['hr_approved', 'rejected', 'cancelled']"/>
+
+                    <field name="state"
+                           widget="statusbar"
+                           statusbar_visible="draft,submitted,department_approved,hr_approved,rejected,cancelled"
+                           groups="overtime_management.group_overtime_department_manager,overtime_management.group_overtime_department_assistant,overtime_management.group_overtime_hr_manager,overtime_management.group_overtime_admin"/>
+                </header>
+
+
+                <sheet>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="True"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group string="Employee Information">
+                            <field name="employee_id"
+                                   readonly="state != 'draft'"/>
+                            <field name="request_user_id" readonly="True"/>
+                            <field name="department_id" readonly="True"/>
+                            <field name="company_id"
+                                   readonly="state != 'draft'"/>
+                        </group>
+
+                        <group string="Overtime Details">
+                            <field name="overtime_type_id"
+                                   readonly="state != 'draft'"/>
+                            <field name="date_start"
+                                   readonly="state != 'draft'"/>
+                            <field name="date_end"
+                                   readonly="state != 'draft'"/>
+                            <field name="requested_hours" readonly="True"/>
+                        </group>
+                    </group>
+
+                    <group string="Reason">
+                        <field name="reason"
+                               readonly="state != 'draft'"
+                               placeholder="Explain why this overtime is required..."/>
+                    </group>
+
+
+                    <group string="Approval Decisions">
+                        <field name="rejection_reason"
+                               groups="overtime_management.group_overtime_department_manager,overtime_management.group_overtime_hr_manager"
+                               invisible="state not in ['submitted', 'department_approved']"
+                               readonly="state in ['rejected', 'hr_approved', 'cancelled']"
+                               placeholder="Enter the reason if rejecting this request..."/>
+
+                        <field name="override_reason"
+                               groups="overtime_management.group_overtime_admin"
+                               invisible="state in ['hr_approved', 'rejected', 'cancelled']"
+                               placeholder="Explain why an administrator is overriding the workflow..."/>
+
+                        <field name="override_by" readonly="True"/>
+                        <field name="override_date" readonly="True"/>
+                    </group>
+
+
+                    <group string="Department Approval">
+                        <group>
+                            <field name="department_approved_by"
+                                   readonly="True"/>
+                            <field name="department_approved_date"
+                                   readonly="True"/>
+                        </group>
+                    </group>
+
+                    <group string="Final HR Approval">
+                        <group>
+                            <field name="hr_approved_by" readonly="True"/>
+                            <field name="hr_approved_date" readonly="True"/>
+                        </group>
+                    </group>
+
+                    <group string="Rejection Information"
+                           invisible="state != 'rejected'">
+                        <field name="rejected_by" readonly="True"/>
+                        <field name="rejected_date" readonly="True"/>
+                        <field name="rejection_reason" readonly="True"/>
+                    </group>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+
+    <!-- Request window action -->
+
+    <record id="action_overtime_request" model="ir.actions.act_window">
+        <field name="name">Overtime Requests</field>
+        <field name="res_model">overtime.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
